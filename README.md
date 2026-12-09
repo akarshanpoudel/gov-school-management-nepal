@@ -1,50 +1,28 @@
-#  Government School Management System (Nepal CEHRD Standard)
+# Government School Management System (Nepal)
 
-[![Django Version](https://img.shields.io/badge/Django-5.2+-092E20?style=flat&logo=django)](https://djangoproject.com)
-[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat&logo=python)](https://python.org)
-[![Security Audited](https://img.shields.io/badge/Audit_Trail-django--simple--history-blue)](#)
+A full-stack Django web application built for public government schools in Nepal, implementing Curriculum Development Centre (CDC) letter grading standards, CEHRD IEMIS data exports, fee management, and printable academic documents.
 
-A government-grade, high-security School Management System tailored for public schools in Nepal. Designed for CEHRD/IEMIS compliance, CDC grading rules, and strict auditability.
+## Core Features
+- **CDC Letter Grading Engine:** Automated calculation of theory and practical marks into official Nepal CDC grades (`A+` to `NG`) and Grade Point Averages (GPA).
+- **Role-Based Access Control (RBAC):** Dedicated workflows and permissions for **Admins**, **Teachers**, and **Students**.
+- **Printable Academic Documents:** Print-optimized (`@media print`) A4 **Progress Report Cards** and **Character Certificates**.
+- **IEMIS Data Export:** One-click CSV and XML student data exports formatted for CEHRD Integrated Educational Management Information System (IEMIS) reporting.
+- **Attendance & Fee Management:** Daily classroom attendance tracking alongside fee category, fee structure, and student invoice management.
+- **Audit Trail:** Integrated `django-simple-history` tracking for mark modifications.
 
----
+## Tech Stack
+- **Backend:** Python 3.13, Django 6.1
+- **Database:** SQLite (Development) / PostgreSQL (Production)
+- **Frontend:** Django Templates, Tailwind CSS
+- **Apps Architecture:** `core`, `users`, `academics`, `fees`
 
-## Security Architecture Highlights
-- **Role-Based Access Control (RBAC):** Object-level permissions for teachers and administrators.
-- **Immutable Audit Logging:** Full record-keeping of mark edits and profile changes.
-- **Brute-Force Defense:** Automated IP throttling and failed-login lockouts.
-- **Local Date Logic:** Pure Gregorian storage with seamless BS (Bikram Sambat) rendering.
-
----
-
-## Quickstart (Local Development)
-
-### 1. Prerequisites
-- Python 3.12+
-- Git
-
-### 2. Installation
-```bash
+## Local Setup (Windows PowerShell)
+```powershell
 git clone [https://github.com/akarshanpoudel/gov-school-management-nepal.git](https://github.com/akarshanpoudel/gov-school-management-nepal.git)
 cd gov-school-management-nepal
-
-# Environment Setup
-python3 -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# Configure Secrets
-cp .env.example .env
-
-# Database Migrations
 python manage.py migrate
+python manage.py createsuperuser
 python manage.py runserver
-
-📁 Repository Layout
-Plaintext
-├── config/              # Central project settings & WSGI/ASGI
-├── apps/                # Modular Django applications (Users, Academics, IEMIS)
-├── templates/           # Global HTML templates
-├── static/              # CSS, JS, and static assets
-├── .env.example         # Template for environment variables
-├── .gitignore           # Git exclusion rules
-└── manage.py            # Django CLI utility
